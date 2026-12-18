@@ -246,5 +246,105 @@ footer strong {
   console.log("FOUR SUGAR PLUS Firebase connected!");
 </script>
 
+<!-- FSP USER ACCOUNT SECTION -->
+<section id="fsp-account" style="max-width:500px;margin:35px auto;padding:25px;background:white;border-radius:14px;box-shadow:0 3px 14px #00000015;">
+
+  <h2 style="color:#087c43;text-align:center;">FSP Account</h2>
+  <p style="text-align:center;margin:10px 0 20px;">Join FOUR SUGAR PLUS</p>
+
+  <form id="register-form">
+    <h3 style="color:#087c43;">Create Account</h3>
+
+    <input id="register-name" type="text" placeholder="Full name" required style="width:100%;padding:13px;margin:10px 0;border:1px solid #ccc;border-radius:7px;">
+
+    <input id="register-email" type="email" placeholder="Email address" required style="width:100%;padding:13px;margin:10px 0;border:1px solid #ccc;border-radius:7px;">
+
+    <input id="register-password" type="password" placeholder="Password (at least 6 characters)" minlength="6" required style="width:100%;padding:13px;margin:10px 0;border:1px solid #ccc;border-radius:7px;">
+
+    <button type="submit" style="width:100%;padding:13px;background:#087c43;color:white;border:0;border-radius:7px;font-weight:bold;">Register</button>
+  </form>
+
+  <hr style="margin:25px 0;">
+
+  <form id="login-form">
+    <h3 style="color:#087c43;">Login</h3>
+
+    <input id="login-email" type="email" placeholder="Email address" required style="width:100%;padding:13px;margin:10px 0;border:1px solid #ccc;border-radius:7px;">
+
+    <input id="login-password" type="password" placeholder="Password" required style="width:100%;padding:13px;margin:10px 0;border:1px solid #ccc;border-radius:7px;">
+
+    <button type="submit" style="width:100%;padding:13px;background:#ffd45c;color:#183526;border:0;border-radius:7px;font-weight:bold;">Login</button>
+  </form>
+
+  <p id="auth-message" style="margin-top:15px;text-align:center;"></p>
+
+</section>
+<!-- END FSP USER ACCOUNT SECTION -->
+
+<script type="module">
+import { getApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  updateProfile,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+const auth = getAuth(getApp());
+
+const message = document.getElementById("auth-message");
+
+document.getElementById("register-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const name = document.getElementById("register-name").value.trim();
+  const email = document.getElementById("register-email").value.trim();
+  const password = document.getElementById("register-password").value;
+
+  try {
+    message.textContent = "Creating your account...";
+
+    const result = await createUserWithEmailAndPassword(auth, email, password);
+
+    await updateProfile(result.user, {
+      displayName: name
+    });
+
+    message.textContent = "Welcome to FOUR SUGAR PLUS! Registration successful.";
+
+  } catch (error) {
+    message.textContent = error.message;
+  }
+});
+
+document.getElementById("login-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const email = document.getElementById("login-email").value.trim();
+  const password = document.getElementById("login-password").value;
+
+  try {
+    message.textContent = "Logging in...";
+
+    await signInWithEmailAndPassword(auth, email, password);
+
+    message.textContent = "Login successful! Welcome back to FSP.";
+
+  } catch (error) {
+    message.textContent = error.message;
+  }
+});
+
+onAuthStateChanged(auth, (user) => {
+  if (user) {
+    console.log("FSP user logged in:", user.email);
+  } else {
+    console.log("No FSP user logged in.");
+  }
+});
+</script>
+
 </body>
 </html>
