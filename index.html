@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#087c43">
+<title>FOUR SUGAR PLUS | FSP</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f6faf7;
+  color: #183526;
+}
+
+header {
+  background: #087c43;
+  color: white;
+  padding: 22px 15px;
+  text-align: center;
+}
+
+.logo {
+  color: #ffd45c;
+  font-size: 38px;
+  font-weight: 900;
+}
+
+header p {
+  margin-top: 7px;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  background: white;
+  padding: 17px 10px;
+}
+
+nav a {
+  text-decoration: none;
+  color: #087c43;
+  font-weight: bold;
+}
+
+.hero {
+  padding: 65px 20px;
+  text-align: center;
+  color: white;
+  background: linear-gradient(135deg, #07552e, #16a05c);
+}
+
+.hero h1 {
+  font-size: 34px;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  line-height: 1.7;
+  margin-bottom: 22px;
+}
+
+.hero button {
+  background: #ffd45c;
+  border: none;
+  padding: 14px 25px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+main {
+  max-width: 1000px;
+  margin: auto;
+  padding: 35px 18px;
+}
+
+.section-title {
+  color: #087c43;
+  margin-bottom: 20px;
+}
+
+.intro {
+  margin-bottom: 38px;
+  line-height: 1.7;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: white;
+  padding: 25px 12px;
+  border-radius: 14px;
+  text-align: center;
+  box-shadow: 0 3px 14px #00000010;
+  border-bottom: 3px solid #d5ae40;
+}
+
+.card .emoji {
+  font-size: 35px;
+}
+
+.card h3 {
+  margin: 12px 0 8px;
+  color: #087c43;
+}
+
+.card p {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #64746a;
+}
+
+footer {
+  background: #073e27;
+  color: white;
+  text-align: center;
+  padding: 30px 15px;
+  margin-top: 30px;
+  line-height: 1.8;
+}
+
+footer strong {
+  color: #ffd45c;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">FSP+</div>
+  <h1>FOUR SUGAR PLUS</h1>
+  <p>Everything You Need. In One Place.</p>
+</header>
+
+<nav>
+  <a href="#home">Home</a>
+  <a href="#departments">Departments</a>
+  <a href="#about">About</a>
+</nav>
+
+<section class="hero" id="home">
+  <h1>Welcome to FSP</h1>
+  <p>
+    Discover opportunities, businesses,
+    knowledge and entertainment.
+  </p>
+  <button onclick="document.getElementById('departments').scrollIntoView({behavior:'smooth'})">
+    Explore FSP
+  </button>
+</section>
+
+<main>
+
+<section class="intro" id="about">
+  <h2 class="section-title">Discover FOUR SUGAR PLUS</h2>
+  <p>
+    FSP is a digital platform built to bring
+    people, businesses, information and
+    opportunities together.
+    Live, learn, shop and grow with FSP.
+  </p>
+</section>
+
+<section id="departments">
+  <h2 class="section-title">Explore Our Departments</h2>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="emoji">📰</div>
+      <h3>FSP News</h3>
+      <p>Discover news and useful updates.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🛍️</div>
+      <h3>FSP Market</h3>
+      <p>Discover products and sellers.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🏪</div>
+      <h3>FSP Business</h3>
+      <p>Find and discover businesses.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🎬</div>
+      <h3>FSP Entertainment</h3>
+      <p>Comedy, videos and creativity.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🎓</div>
+      <h3>FSP Academy</h3>
+      <p>Learn skills and grow your knowledge.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🌍</div>
+      <h3>FSP Community</h3>
+      <p>Connect and share with people.</p>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <h2><strong>FOUR SUGAR PLUS</strong></h2>
+  <p>Live • Learn • Shop • Grow</p>
+  <p>© 2026 FSP. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
